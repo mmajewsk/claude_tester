@@ -20,4 +20,17 @@ Argument: a scenario id, a tag, or nothing (= all scenarios). Files starting wit
    - Per scenario: each expected item with PASS/FAIL and what was actually observed
 5. Reply with the summary table and the report path.
 
+## Execution tips
+- Use `browser_batch` to chain predictable actions (click, type, submit, wait, screenshot) in one call.
+- Poll for chat replies: repeat wait 10 s + screenshot until the expected end state or the scenario timeout. Never judge from one fixed wait.
+- Use `get_page_text` to read long replies instead of scrolling screenshots.
+- Scenarios tagged `multi-turn` depend on the previous scenario's open conversation; run them in order in the same tab.
+- Close tabs you opened when done, unless the user wants them kept.
+- Avoid clicks that raise browser confirm/alert dialogs; they freeze the extension until the user dismisses them.
+
+## Traction UI notes
+- `/home` shows "Traction loading..." for a few seconds after navigation.
+- "Traction AI" in the top nav opens the "How can I help you?" dialog on REPORTS; Q&A is the toggle next to it.
+- Q&A shows "Cross-referencing related projects and ideas" while working; the answer is complete once it is replaced (e.g. by a COMPARISON MATRIX button or the copy icons).
+
 BLOCKED = the scenario could not be executed (login wall, page unreachable, step ambiguous). Never mark a FAIL as PASS or edit a scenario to make it pass.
