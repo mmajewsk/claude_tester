@@ -1,0 +1,14 @@
+{
+  "name": "claude-tester-playwright",
+  "private": true,
+  "scripts": {
+    "auth": "playwright test --project=auth",
+    "test": "playwright test --project=staging",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.6.0"
+  }
+}
